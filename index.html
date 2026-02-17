@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriBloom Drones - Intelligent Aerial Crop Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fdf8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Navigation Styles */
+        .navbar {
+            background: linear-gradient(135deg, #0a5c36 0%, #1e7a4c 100%);
+            box-shadow: 0 4px 20px rgba(10, 92, 54, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        
+        /* Logo Styles */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            box-shadow: 0 4px 10px rgba(76, 217, 100, 0.3);
+        }
+        
+        .logo-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .logo-text {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text span {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+        
+        /* Desktop Navigation Menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-item {
+            margin-left: 28px;
+            position: relative;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 10px 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .nav-link:hover {
+            color: #c8f7c5;
+        }
+        
+        .nav-link.active {
+            color: #a4e9a0;
+            font-weight: 600;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Services Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 280px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            padding: 15px 0;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 12px 25px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f0f9f0;
+            color: #0a5c36;
+            border-left: 3px solid #4cd964;
+            padding-left: 30px;
+        }
+        
+        .dropdown-item i {
+            margin-right: 10px;
+            width: 18px;
+            text-align: center;
+            color: #4cd964;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(76, 217, 100, 0.3);
+            margin-left: 20px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 217, 100, 0.4);
+        }
+        
+        .cta-button i {
+            margin-right: 8px;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 320px;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a5c36 0%, #1e7a4c 100%);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            padding: 100px 25px 40px;
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-nav {
+            list-style: none;
+        }
+        
+        .mobile-nav-item {
+            margin-bottom: 15px;
+        }
+        
+        .mobile-nav-link {
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            padding: 12px 15px;
+            border-radius: 8px;
+        }
+        
+        .mobile-nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #c8f7c5;
+        }
+        
+        .mobile-nav-link i {
+            margin-right: 15px;
+            width: 25px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        .mobile-dropdown {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin: 10px 0;
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        
+        .mobile-dropdown.active {
+            max-height: 300px;
+            padding: 15px;
+        }
+        
+        .mobile-dropdown-item {
+            display: block;
+            padding: 10px 10px 10px 35px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 2px solid transparent;
+        }
+        
+        .mobile-dropdown-item:hover {
+            color: #c8f7c5;
+            border-left: 2px solid #4cd964;
+        }
+        
+        .close-menu-btn {
+            position: absolute;
+            top: 30px;
+            right: 25px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .close-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-cta {
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(76, 217, 100, 0.3);
+        }
+        
+        .mobile-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 217, 100, 0.4);
+        }
+        
+        .mobile-cta i {
+            margin-right: 10px;
+        }
+        
+        /* Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 92, 54, 0.85), rgba(10, 92, 54, 0.8)), url('img/karl-greif-H5IXIH254AU-unsplash.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+        }
+        
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #4cd964;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Section Headers */
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            color: #0a5c36;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+        
+        /* Who We Serve Section */
+        .clients-section {
+            background-color: #f0f9f0;
+            border-radius: 30px;
+            padding: 80px 40px;
+        }
+        
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .client-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(10, 92, 54, 0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+            border-top: 5px solid #4cd964;
+        }
+        
+        .client-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(10, 92, 54, 0.15);
+        }
+        
+        .client-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4cd964, #5ac8fa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        
+        .client-icon i {
+            font-size: 2.2rem;
+            color: white;
+        }
+        
+        .client-card h3 {
+            font-size: 1.6rem;
+            color: #0a5c36;
+            margin-bottom: 15px;
+        }
+        
+        .client-card p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .client-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .client-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .client-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4cd964;
+            font-weight: bold;
+        }
+        
+        /* Service Detail Section */
+        .service-description {
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 80px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(10, 92, 54, 0.08);
+            transition: all 0.4s ease;
+            border-top: 5px solid #4cd964;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(10, 92, 54, 0.15);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4cd964, #5ac8fa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6rem;
+            color: #0a5c36;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        /* Technology Showcase */
+        .tech-showcase {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 100px;
+            flex-wrap: wrap;
+        }
+        
+        .tech-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .tech-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tech-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .tech-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            color: #0a5c36;
+            margin-bottom: 25px;
+        }
+        
+        .tech-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .tech-list {
+            list-style: none;
+        }
+        
+        .tech-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .tech-list i {
+            color: #4cd964;
+            margin-right: 12px;
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+        
+        /* Additional Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-bottom: 80px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(10, 92, 54, 0.08);
+            transition: all 0.4s ease;
+            border-left: 5px solid #4cd964;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(10, 92, 54, 0.15);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #0a5c36;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-card h3 i {
+            margin-right: 15px;
+            color: #4cd964;
+            font-size: 1.5rem;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .service-card ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .service-card ul li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4cd964;
+            font-weight: bold;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #f0f9f0;
+            border-radius: 30px;
+            padding: 80px 40px;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 35px 30px;
+            box-shadow: 0 8px 25px rgba(10, 92, 54, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .testimonial-content:before {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(76, 217, 100, 0.2);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e0f7e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: #0a5c36;
+        }
+        
+        .author-info h4 {
+            color: #0a5c36;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .team-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(10, 92, 54, 0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(10, 92, 54, 0.15);
+        }
+        
+        .team-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .team-info {
+            padding: 30px;
+        }
+        
+        .team-info h3 {
+            color: #0a5c36;
+            margin-bottom: 5px;
+        }
+        
+        .team-info .position {
+            color: #4cd964;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .team-info p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .team-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .team-social a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #f0f9f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a5c36;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            background-color: #4cd964;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #0a5c36 0%, #1e7a4c 100%);
+            border-radius: 30px;
+            padding: 80px 40px;
+            color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+        }
+        
+        .contact-info p {
+            opacity: 0.9;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        
+        .contact-details {
+            list-style: none;
+        }
+        
+        .contact-details li {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-details i {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-form h3 {
+            color: #0a5c36;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4cd964;
+            box-shadow: 0 0 0 3px rgba(76, 217, 100, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 217, 100, 0.4);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0a5c36 0%, #1e7a4c 100%);
+            padding: 80px 40px;
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+            margin-bottom: 80px;
+            box-shadow: 0 15px 40px rgba(10, 92, 54, 0.2);
+        }
+        
+        .cta-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-secondary:hover {
+            background-color: white;
+            color: #0a5c36;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0a5c36;
+            color: white;
+            padding: 60px 20px 40px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .footer-logo span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h4:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: #4cd964;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #c8f7c5;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+        }
+        
+        /* Responsive Styles */
+        @media screen and (max-width: 1100px) {
+            .nav-item {
+                margin-left: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media screen and (max-width: 900px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .section-padding {
+                padding: 70px 0;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .hero {
+                padding: 80px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-stats {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .cta-section, .testimonials, .contact-section, .clients-section {
+                padding: 60px 20px;
+            }
+            
+            .cta-section h3 {
+                font-size: 2rem;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+        }
+        
+        @media screen and (max-width: 576px) {
+            .nav-container {
+                height: 75px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .mobile-menu {
+                width: 280px;
+            }
+            
+            .features-grid, .services-grid, .clients-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button, .cta-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-drone"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AgriBloom Drones</h1>
+                    <span>Precision Farming from the Sky</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Navigation Menu -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-seedling"></i>
+                        About
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="service.html" class="nav-link">
+                        <i class="fas fa-cogs"></i>
+                        Services
+                        <i class="fas fa-chevron-down" style="margin-left: 5px; font-size: 0.9rem;"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-eye"></i>
+                            Crop Monitoring
+                        </a>
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-tint"></i>
+                            Irrigation Planning
+                        </a>
+                        <a href="service.html" class="dropdown-item active-dropdown">
+                            <i class="fas fa-robot"></i>
+                            Intelligent Aerial Crop Management
+                        </a>
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-chart-line"></i>
+                            Yield Optimization
+                        </a>
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-map-marked-alt"></i>
+                            Field Mapping
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#team" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Team
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">
+                        <i class="fas fa-address-book"></i>
+                        Contact
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link"><button class="cta-button">
+                        <i class="fas fa-calendar-alt"></i>
+                        Schedule Demo
+                    </button></a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu-btn" id="closeMenuBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <ul class="mobile-nav">
+            <li class="mobile-nav-item">
+                <a href="index.html" class="mobile-nav-link">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="about.html" class="mobile-nav-link">
+                    <i class="fas fa-seedling"></i>
+                    About
+                </a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="service.html" class="mobile-nav-link" id="mobileServicesToggle">
+                    <i class="fas fa-cogs"></i>
+                    Services
+                    <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+                </a>
+                <div class="mobile-dropdown" id="mobileServicesDropdown">
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Crop Monitoring
+                    </a>
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Irrigation Planning
+                    </a>
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Intelligent Aerial Crop Management
+                    </a>
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Yield Optimization
+                    </a>
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Field Mapping
+                    </a>
+                </div>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#team" class="mobile-nav-link">
+                    <i class="fas fa-users"></i>
+                    Team
+                </a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#contact" class="mobile-nav-link">
+                    <i class="fas fa-address-book"></i>
+                    Contact
+                </a>
+            </li>
+        </ul>
+        
+        <a href="#contact" class="nav-link"><button class="mobile-cta">
+            <i class="fas fa-calendar-alt"></i>
+            Schedule Demo
+        </button></a>
+    </div>
+    
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Intelligent Aerial Crop Management</h2>
+            <p>We equip farms with autonomous drone fleets that scan, analyze, and report crop health using real-time imaging and AI insights.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Reduction in Water Usage</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">25%</div>
+                    <div class="stat-label">Increase in Crop Yield</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Detection Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Automated Monitoring</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Who We Serve Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Who We Serve – Fields of All Sizes</h2>
+            <p class="section-subtitle">AgriBloom Drones provides precision farming solutions tailored to operations of every scale, from small organic farms to massive agricultural cooperatives.</p>
+            
+            <div class="clients-section">
+                <div class="clients-grid">
+                    <div class="client-card">
+                        <div class="client-icon">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <h3>Commercial Farms & Cooperatives</h3>
+                        <p>Large-scale operations benefit from our fleet management system that can cover thousands of acres efficiently with automated drone coordination.</p>
+                        <ul class="client-features">
+                            <li>Scalable fleet deployment</li>
+                            <li>Bulk data analytics</li>
+                            <li>Enterprise-grade reporting</li>
+                            <li>Integration with existing farm management systems</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="client-card">
+                        <div class="client-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>Agritech Service Providers</h3>
+                        <p>Technology companies leverage our API and white-label solutions to enhance their agricultural service offerings with aerial intelligence.</p>
+                        <ul class="client-features">
+                            <li>API integration</li>
+                            <li>White-label solutions</li>
+                            <li>Custom algorithm development</li>
+                            <li>Data partnership opportunities</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="client-card">
+                        <div class="client-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>Government Agriculture Programs</h3>
+                        <p>Public sector agencies utilize our technology for subsidy verification, disaster assessment, and sustainable farming initiatives.</p>
+                        <ul class="client-features">
+                            <li>Crop insurance verification</li>
+                            <li>Disaster impact assessment</li>
+                            <li>Sustainability monitoring</li>
+                            <li>Compliance reporting tools</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="client-card">
+                        <div class="client-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Organic & Precision Farming Networks</h3>
+                        <p>Specialty farms benefit from our non-invasive monitoring and precision application technologies that align with sustainable practices.</p>
+                        <ul class="client-features">
+                            <li>Chemical-free monitoring</li>
+                            <li>Biological pest control targeting</li>
+                            <li>Soil health tracking</li>
+                            <li>Certification compliance support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Service Detail Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Our Intelligent Aerial Solution</h2>
+            
+            <p class="service-description">
+                AgriBloom's Intelligent Aerial Crop Management system transforms traditional farming through autonomous drone fleets equipped with advanced sensors and AI algorithms. Our system provides comprehensive field analysis, enabling data-driven decisions that optimize resources and maximize yield.
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>NDVI & Thermal Crop Scanning</h3>
+                    <p>Advanced multispectral and thermal imaging captures detailed plant health data, detecting issues invisible to the naked eye weeks before they become problems.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Based Pest & Disease Detection</h3>
+                    <p>Machine learning algorithms analyze imagery to identify pest infestations and disease patterns with 99% accuracy, enabling targeted intervention.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-spray-can"></i>
+                    </div>
+                    <h3>Precision Spraying & Seeding</h3>
+                    <p>Variable-rate application technology delivers inputs only where needed, reducing chemical usage by up to 70% while improving effectiveness.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Automated Flight Path Scheduling</h3>
+                    <p>Intelligent routing algorithms optimize drone flight paths for maximum coverage and efficiency, adapting to weather conditions and field topography.</p>
+                </div>
+            </div>
+            
+            <div class="tech-showcase">
+                <div class="tech-content">
+                    <h3>How Our Technology Works</h3>
+                    <p>Our autonomous drone systems operate as a coordinated fleet, collecting data across thousands of acres with minimal human intervention. The AI platform processes this data in real-time, generating actionable insights and automated reports.</p>
+                    
+                    <ul class="tech-list">
+                        <li><i class="fas fa-check-circle"></i> <strong>Real-time Data Collection:</strong> Drones capture high-resolution imagery throughout the growing season</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Cloud Processing:</strong> Data is securely uploaded to our AI cloud platform for analysis</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Actionable Insights:</strong> Farmers receive detailed reports with specific recommendations</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Automated Actions:</strong> System can trigger automated responses like precision spraying</li>
+                    </ul>
+                </div>
+                <div class="tech-image">
+                    <img src="Img/kyle-loftus-Ve7iqUNkGsA-unsplash.jpg" alt="Drone flying over farmland">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Additional Services Section -->
+    <section class="section-padding" style="background-color: #f8fdf8;">
+        <div class="container">
+            <h2 class="section-title">Complete Agricultural Solutions</h2>
+            <p class="section-subtitle">Beyond aerial crop management, AgriBloom offers a comprehensive suite of precision farming solutions designed to optimize every aspect of modern agriculture.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3><i class="fas fa-seedling"></i> Soil Health Analysis</h3>
+                    <p>Detailed soil sampling and nutrient mapping to create customized fertilization plans that maximize soil health and crop productivity.</p>
+                    <ul>
+                        <li>Comprehensive nutrient profiling</li>
+                        <li>pH balance optimization</li>
+                        <li>Organic matter assessment</li>
+                        <li>Custom fertilizer recommendations</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3><i class="fas fa-tint"></i> Smart Irrigation Systems</h3>
+                    <p>AI-powered irrigation management that optimizes water usage based on real-time weather data, soil moisture, and crop requirements.</p>
+                    <ul>
+                        <li>Soil moisture monitoring</li>
+                        <li>Weather-integrated scheduling</li>
+                        <li>Mobile-controlled systems</li>
+                        <li>Water usage analytics</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3><i class="fas fa-chart-line"></i> Yield Prediction Analytics</h3>
+                    <p>Advanced predictive models that forecast crop yields with remarkable accuracy, enabling better planning and resource allocation.</p>
+                    <ul>
+                        <li>Historical data analysis</li>
+                        <li>Growth stage monitoring</li>
+                        <li>Weather impact modeling</li>
+                        <li>Market trend integration</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3><i class="fas fa-map-marked-alt"></i> Precision Field Mapping</h3>
+                    <p>High-resolution aerial mapping creates detailed field models for planting optimization, drainage planning, and infrastructure management.</p>
+                    <ul>
+                        <li>3D terrain modeling</li>
+                        <li>Drainage pattern analysis</li>
+                        <li>Planting zone optimization</li>
+                        <li>Infrastructure planning tools</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">What Farmers Say</h2>
+            <p class="section-subtitle">Hear from agricultural producers who have transformed their operations with AgriBloom's Intelligent Aerial Crop Management.</p>
+            
+            <div class="testimonials">
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            The AI-based pest detection identified an infestation two weeks before my field crew noticed anything. We treated only the affected areas, saving 60% on pesticides.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MJ</div>
+                            <div class="author-info">
+                                <h4>Michael Johnson</h4>
+                                <p>Corn & Soybean Farmer, Iowa</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            Our water usage dropped by 35% in the first season with AgriBloom's precision irrigation system. The ROI was incredible, and we're now expanding to all our fields.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SR</div>
+                            <div class="author-info">
+                                <h4>Sarah Rodriguez</h4>
+                                <p>Vineyard Owner, California</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            The automated drone fleet covers our 2,000-acre farm in a single day. The detailed health reports help us make decisions that increased our yield by 22% last season.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">TW</div>
+                            <div class="author-info">
+                                <h4>Thomas Wilson</h4>
+                                <p>Wheat Farmer, Kansas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Section -->
+    <section class="section-padding" style="background-color: #f0f9f0;" id="team">
+        <div class="container">
+            <h2 class="section-title">Our Expert Team</h2>
+            <p class="section-subtitle">AgriBloom combines agricultural expertise with cutting-edge technology through our multidisciplinary team of specialists.</p>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img" style="background-image: url('Img/IMG-20250901-WA0053.jpg');"></div>
+                    <div class="team-info">
+                        <h3>Dr. Amanda</h3>
+                        <p class="position">Chief Agricultural Scientist</p>
+                        <p>PhD in Precision Agriculture with 15 years of experience in crop monitoring and soil science. Leads our research and development team.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img" style="background-image: url('Img/IMG-20250901-WA0046.jpg');"></div>
+                    <div class="team-info">
+                        <h3>Ruben</h3>
+                        <p class="position">AI & Robotics Director</p>
+                        <p>Former aerospace engineer who now leads our drone fleet development and AI algorithm design. Holds 8 patents in autonomous systems.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img" style="background-image: url('Img/IMG-20250901-WA0054.jpg');"></div>
+                    <div class="team-info">
+                        <h3>Maria</h3>
+                        <p class="position">Head of Farmer Relations</p>
+                        <p>Third-generation farmer who understands the practical challenges of agriculture. Ensures our solutions meet real-world farming needs.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img" style="background-image: url('Img/IMG-20250901-WA0050.jpg');"></div>
+                    <div class="team-info">
+                        <h3>David</h3>
+                        <p class="position">Data Science Lead</p>
+                        <p>Develops the predictive models that turn drone data into actionable insights. Specializes in machine learning for agricultural applications.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Ready to transform your farm with intelligent aerial crop management? Contact our team for a consultation or demonstration.</p>
+            
+            <div class="contact-section">
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p>Our team of agricultural technology experts is ready to help you implement precision farming solutions tailored to your specific needs.</p>
+                        
+                        <ul class="contact-details">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Headquarters</strong><br>
+                                    Address<br>
+                                    Agri
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong>Phone</strong><br>
+                                    +1<br>
+                                    Mon-Fri: 8AM-6PM PST
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>Email</strong><br>
+                                    info@agribloomdrones.com<br>
+                                    support@agribloomdrones.com
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="farmSize">Farm Size (Acres)</label>
+                                <input type="text" id="farmSize" class="form-control" placeholder="e.g., 500 acres">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cropType">Primary Crop Type</label>
+                                <select id="cropType" class="form-control">
+                                    <option value="">Select crop type</option>
+                                    <option value="corn">Corn</option>
+                                    <option value="wheat">Wheat</option>
+                                    <option value="soybean">Soybean</option>
+                                    <option value="cotton">Cotton</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="vineyard">Vineyard</option>
+                                    <option value="orchard">Orchard</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" class="form-control" placeholder="Tell us about your farming operation and how we can help..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="cta-section">
+                <h3>Ready to Transform Your Farming Operation?</h3>
+                <p>Join hundreds of farms already using AgriBloom's Intelligent Aerial Crop Management to increase yields, reduce costs, and make data-driven decisions.</p>
+                
+                <div class="cta-buttons">
+                    <a href="#contact" class="nav-link"><button class="cta-button" id="demoBtn">
+                        <i class="fas fa-calendar-alt"></i>
+                        Schedule a Free Demo
+                    </button></a>
+                    <button class="cta-secondary" id="caseStudyBtn">
+                        <i class="fas fa-file-download"></i>
+                        Download Case Study
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>AgriBloom Drones</h3>
+                    <span>Precision Farming from the Sky</span>
+                    <p style="margin-top: 15px; opacity: 0.8; line-height: 1.6;">Transforming agriculture with autonomous drone fleets and AI-powered insights.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#">Intelligent Aerial Crop Management</a></li>
+                        <li><a href="#">Crop Health Monitoring</a></li>
+                        <li><a href="#">Precision Irrigation Planning</a></li>
+                        <li><a href="#">Yield Optimization Analytics</a></li>
+                        <li><a href="#">Field Mapping & Analysis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> 123 </li>
+                        <li><i class="fas fa-phone" style="margin-right: 8px;"></i> +1</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 8px;"></i> info@agribloomdrones.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 8px;"></i> Mon-Fri: 8AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 AgriBloom Drones. All rights reserved. Intelligent Aerial Crop Management powered by AI and autonomous drone technology.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('overlay');
+        const mobileServicesToggle = document.getElementById('mobileServicesToggle');
+        const mobileServicesDropdown = document.getElementById('mobileServicesDropdown');
+        
+        // Function to open mobile menu
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            overlay.style.display = 'block';
+            setTimeout(() => {
+                overlay.classList.add('active');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Function to close mobile menu
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 400);
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Toggle mobile services dropdown
+        mobileServicesToggle.addEventListener('click', function(e) {
+            
+            mobileServicesDropdown.classList.toggle('active');
+            
+            // Rotate chevron icon
+            const chevron = this.querySelector('.fa-chevron-down');
+            chevron.classList.toggle('fa-rotate-180');
+        });
+        
+        // Event listeners for mobile menu
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        overlay.addEventListener('click', closeMobileMenu);
+        
+        // Close mobile menu when clicking on a link
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link, .mobile-dropdown-item');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!this.id.includes('Toggle')) {
+                    closeMobileMenu();
+                }
+            });
+        });
+        
+        // Add active state to navigation links
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(!this.classList.contains('dropdown-toggle')) {
+                    
+                    navLinks.forEach(item => item.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Scroll to corresponding section
+                    const sectionId = this.textContent.trim().toLowerCase();
+                    if (sectionId === 'home') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (sectionId === 'team') {
+                        document.querySelector('.team-section').scrollIntoView({ behavior: 'smooth' });
+                    } else if (sectionId === 'contact') {
+                        document.querySelector('.contact-section').scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+        
+        // Dropdown menu hover effects
+        const dropdownItems = document.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f0f9f0';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active-dropdown')) {
+                    this.style.backgroundColor = 'transparent';
+                }
+            });
+        });
+        
+        
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Show success message
+            alert(`Thank you ${name}! We have received your message and will contact you at ${email} within 24 hours.`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Animate stats on page load
+        window.addEventListener('load', function() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const originalText = stat.textContent;
+                stat.textContent = '0';
+                
+                let counter = 0;
+                const target = parseInt(originalText);
+                const increment = target / 50;
+                
+                const updateCounter = () => {
+                    if (counter < target) {
+                        counter += increment;
+                        stat.textContent = Math.floor(counter) + (originalText.includes('%') ? '%' : '');
+                        setTimeout(updateCounter, 30);
+                    } else {
+                        stat.textContent = originalText;
+                    }
+                };
+                
+                setTimeout(updateCounter, 500);
+            });
+        });
+        
+        // Add hover effects to team cards
+        const teamCards = document.querySelectorAll('.team-card');
+        teamCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Add hover effects to client cards
+        const clientCards = document.querySelectorAll('.client-card');
+        clientCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

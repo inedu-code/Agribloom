@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | AgriBloom Drones - Precision Farming Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fdf8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Navigation Styles - Same as Main Website */
+        .navbar {
+            background: linear-gradient(135deg, #0a5c36 0%, #1e7a4c 100%);
+            box-shadow: 0 4px 20px rgba(10, 92, 54, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        
+        /* Logo Styles */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            box-shadow: 0 4px 10px rgba(76, 217, 100, 0.3);
+        }
+        
+        .logo-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .logo-text {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text span {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+        
+        /* Desktop Navigation Menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-item {
+            margin-left: 28px;
+            position: relative;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 10px 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .nav-link:hover {
+            color: #c8f7c5;
+        }
+        
+        .nav-link.active {
+            color: #a4e9a0;
+            font-weight: 600;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Services Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 280px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            padding: 15px 0;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            display: block;
+            padding: 12px 25px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f0f9f0;
+            color: #0a5c36;
+            border-left: 3px solid #4cd964;
+            padding-left: 30px;
+        }
+        
+        .dropdown-item i {
+            margin-right: 10px;
+            width: 18px;
+            text-align: center;
+            color: #4cd964;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(76, 217, 100, 0.3);
+            margin-left: 20px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 217, 100, 0.4);
+        }
+        
+        .cta-button i {
+            margin-right: 8px;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 320px;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a5c36 0%, #1e7a4c 100%);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            padding: 100px 25px 40px;
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-nav {
+            list-style: none;
+        }
+        
+        .mobile-nav-item {
+            margin-bottom: 15px;
+        }
+        
+        .mobile-nav-link {
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            padding: 12px 15px;
+            border-radius: 8px;
+        }
+        
+        .mobile-nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #c8f7c5;
+        }
+        
+        .mobile-nav-link i {
+            margin-right: 15px;
+            width: 25px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        .mobile-dropdown {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin: 10px 0;
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        
+        .mobile-dropdown.active {
+            max-height: 300px;
+            padding: 15px;
+        }
+        
+        .mobile-dropdown-item {
+            display: block;
+            padding: 10px 10px 10px 35px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 2px solid transparent;
+        }
+        
+        .mobile-dropdown-item:hover {
+            color: #c8f7c5;
+            border-left: 2px solid #4cd964;
+        }
+        
+        .close-menu-btn {
+            position: absolute;
+            top: 30px;
+            right: 25px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .close-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-cta {
+            background: linear-gradient(to right, #4cd964, #5ac8fa);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(76, 217, 100, 0.3);
+        }
+        
+        .mobile-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 217, 100, 0.4);
+        }
+        
+        .mobile-cta i {
+            margin-right: 10px;
+        }
+        
+        /* Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+        }
+        
+        /* About Page Content */
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+        }
+        
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(rgba(10, 92, 54, 0.9), rgba(10, 92, 54, 0.9)), url('img/david-henrichs-72AYEEBJpz4-unsplash.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 80px;
+        }
+        
+        .about-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Mission Section */
+        .mission-section {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 100px;
+            flex-wrap: wrap;
+        }
+        
+        .mission-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .mission-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mission-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .mission-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: #0a5c36;
+            margin-bottom: 25px;
+        }
+        
+        .mission-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        /* Values Section */
+        .values-section {
+            background-color: #f0f9f0;
+            border-radius: 30px;
+            padding: 80px 40px;
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: #0a5c36;
+            margin-bottom: 60px;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .value-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(10, 92, 54, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4cd964, #5ac8fa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        
+        .value-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            color: #0a5c36;
+            margin-bottom: 15px;
+        }
+        
+        /* Impact Section */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .impact-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(10, 92, 54, 0.08);
+            border-top: 5px solid #4cd964;
+        }
+        
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #4cd964;
+            margin-bottom: 10px;
+        }
+        
+        .impact-label {
+            font-size: 1.2rem;
+            color: #0a5c36;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .impact-description {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #0a5c36 0%, #1e7a4c 100%);
+            border-radius: 30px;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-button-large {
+            background: white;
+            color: #0a5c36;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cta-button-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0a5c36;
+            color: white;
+            padding: 60px 20px 40px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .footer-logo span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+        }
+        
+        /* Responsive Styles */
+        @media screen and (max-width: 1100px) {
+            .nav-item {
+                margin-left: 20px;
+            }
+        }
+        
+        @media screen and (max-width: 900px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .mission-content h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .about-hero {
+                padding: 60px 20px;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-section {
+                padding: 60px 20px;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .values-section {
+                padding: 60px 20px;
+            }
+        }
+        
+        @media screen and (max-width: 576px) {
+            .nav-container {
+                height: 75px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .mobile-menu {
+                width: 280px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar - Same as Main Website -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-drone"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AgriBloom Drones</h1>
+                    <span>Precision Farming from the Sky</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Navigation Menu -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link active">
+                        <i class="fas fa-seedling"></i>
+                        About
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="service.html" class="nav-link">
+                        <i class="fas fa-cogs"></i>
+                        Services
+                        <i class="fas fa-chevron-down" style="margin-left: 5px; font-size: 0.9rem;"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-eye"></i>
+                            Crop Monitoring
+                        </a>
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-tint"></i>
+                            Irrigation Planning
+                        </a>
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-robot"></i>
+                            Intelligent Aerial Crop Management
+                        </a>
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-chart-line"></i>
+                            Yield Optimization
+                        </a>
+                        <a href="service.html" class="dropdown-item">
+                            <i class="fas fa-map-marked-alt"></i>
+                            Field Mapping
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#team" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Team
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">
+                        <i class="fas fa-address-book"></i>
+                        Contact
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link"><button class="cta-button">
+                        <i class="fas fa-calendar-alt"></i>
+                        Schedule Demo
+                    </button></a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu-btn" id="closeMenuBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <ul class="mobile-nav">
+            <li class="mobile-nav-item">
+                <a href="index.html" class="mobile-nav-link">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="about.html" class="mobile-nav-link active">
+                    <i class="fas fa-seedling"></i>
+                    About
+                </a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="service.html" class="mobile-nav-link" id="mobileServicesToggle">
+                    <i class="fas fa-cogs"></i>
+                    Services
+                    <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+                </a>
+                <div class="mobile-dropdown" id="mobileServicesDropdown">
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Crop Monitoring
+                    </a>
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Irrigation Planning
+                    </a>
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Intelligent Aerial Crop Management
+                    </a>
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Yield Optimization
+                    </a>
+                    <a href="service.html" class="mobile-dropdown-item">
+                        Field Mapping
+                    </a>
+                </div>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="index.html#team" class="mobile-nav-link">
+                    <i class="fas fa-users"></i>
+                    Team
+                </a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="index.html#contact" class="mobile-nav-link">
+                    <i class="fas fa-address-book"></i>
+                    Contact
+                </a>
+            </li>
+        </ul>
+        
+        <a href="index.html#contact" class="nav-link"><button class="mobile-cta">
+            <i class="fas fa-calendar-alt"></i>
+            Schedule Demo
+        </button></a>
+    </div>
+    
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- About Page Content -->
+    <div class="about-container">
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <h1>Transforming Agriculture from the Sky</h1>
+            <p>AgriBloom Drones combines cutting-edge drone technology with AI-powered analytics to revolutionize farming for the 21st century.</p>
+        </section>
+        
+        <!-- Mission Section -->
+        <section class="mission-section">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <p>At AgriBloom Drones, we believe that sustainable agriculture begins with precise data. Our mission is to empower farmers with intelligent aerial solutions that optimize crop management, reduce environmental impact, and maximize yields.</p>
+                <p>Founded in 2020 by agricultural scientists and robotics engineers, we recognized a critical need: farmers were making decisions based on incomplete information while drones remained underutilized beyond basic photography.</p>
+                <p>We've since developed proprietary AI algorithms that transform aerial imagery into actionable insights, helping farms of all sizes operate more efficiently and sustainably.</p>
+            </div>
+            <div class="mission-image">
+                <img src="img/david-henrichs-72AYEEBJpz4-unsplash.jpg" alt="Drone technology in agriculture">
+            </div>
+        </section>
+        
+        <!-- Values Section -->
+        <section class="values-section">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainability</h3>
+                    <p>We develop technologies that help farmers reduce water usage, minimize chemical applications, and promote soil health for generations to come.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>Continuous R&D drives our commitment to solving agricultural challenges with cutting-edge drone and AI technologies.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Partnership</h3>
+                    <p>We work alongside farmers, not just for them. Your success is our success, and we tailor solutions to your specific needs.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Results-Driven</h3>
+                    <p>Every solution we provide is measured by tangible outcomes: increased yields, reduced costs, and improved sustainability.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Impact Section -->
+        <section>
+            <h2 class="section-title">Our Impact</h2>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-number">500+</div>
+                    <div class="impact-label">Farms Transformed</div>
+                    <p class="impact-description">From small organic operations to large commercial farms across North America</p>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-number">2.5M+</div>
+                    <div class="impact-label">Acres Monitored</div>
+                    <p class="impact-description">Providing precision insights across diverse crops and growing conditions</p>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-number">40%</div>
+                    <div class="impact-label">Average Water Savings</div>
+                    <p class="impact-description">Through our smart irrigation planning and soil moisture monitoring</p>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-number">25%</div>
+                    <div class="impact-label">Yield Increase</div>
+                    <p class="impact-description">Average improvement for farms using our complete precision farming system</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Join the Precision Farming Revolution</h2>
+            <p>Discover how AgriBloom Drones can transform your agricultural operation with intelligent aerial solutions tailored to your specific needs.</p>
+            <a href="index.html#contact" class="nav-link"><button class="cta-button-large" id="demoBtnLarge">
+                <i class="fas fa-calendar-alt"></i>
+                Schedule a Free Consultation
+            </button></a>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>AgriBloom Drones</h3>
+                <span>Precision Farming from the Sky</span>
+                <p style="margin-top: 15px; opacity: 0.8; line-height: 1.6; font-size: 0.9rem;">Transforming agriculture with autonomous drone fleets and AI-powered insights.</p>
+            </div>
+            
+            <div>
+                <h4 style="font-size: 1.2rem; margin-bottom: 20px;">Contact</h4>
+                <ul style="list-style: none; opacity: 0.8;">
+                    <li style="margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 </li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-phone" style="margin-right: 10px;"></i> +1</li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@agribloomdrones.com</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 style="font-size: 1.2rem; margin-bottom: 20px;">Quick Links</h4>
+                <ul style="list-style: none; opacity: 0.8;">
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none;">Home</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none;">About</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none;">Services</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none;">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 AgriBloom Drones. All rights reserved. Precision farming solutions powered by AI and drone technology.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('overlay');
+        const mobileServicesToggle = document.getElementById('mobileServicesToggle');
+        const mobileServicesDropdown = document.getElementById('mobileServicesDropdown');
+        
+        // Function to open mobile menu
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            overlay.style.display = 'block';
+            setTimeout(() => {
+                overlay.classList.add('active');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Function to close mobile menu
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 400);
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Toggle mobile services dropdown
+        mobileServicesToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            mobileServicesDropdown.classList.toggle('active');
+            
+            // Rotate chevron icon
+            const chevron = this.querySelector('.fa-chevron-down');
+            chevron.classList.toggle('fa-rotate-180');
+        });
+        
+        // Event listeners for mobile menu
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        overlay.addEventListener('click', closeMobileMenu);
+        
+        // Close mobile menu when clicking on a link
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link, .mobile-dropdown-item');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!this.id.includes('Toggle')) {
+                    closeMobileMenu();
+                }
+            });
+        });
+        
+        
+        
+        // Animate impact numbers on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const impactNumbers = entry.target.querySelectorAll('.impact-number');
+                    impactNumbers.forEach(number => {
+                        const originalText = number.textContent;
+                        const target = parseInt(originalText);
+                        
+                        // Animate if it's a number
+                        if (!isNaN(target)) {
+                            number.textContent = '0';
+                            
+                            let counter = 0;
+                            const increment = target / 50;
+                            
+                            const updateCounter = () => {
+                                if (counter < target) {
+                                    counter += increment;
+                                    number.textContent = Math.floor(counter) + (originalText.includes('+') ? '+' : '');
+                                    setTimeout(updateCounter, 30);
+                                } else {
+                                    number.textContent = originalText;
+                                }
+                            };
+                            
+                            setTimeout(updateCounter, 200);
+                        }
+                    });
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe impact section
+        const impactSection = document.querySelector('.impact-grid');
+        if (impactSection) {
+            observer.observe(impactSection.parentElement);
+        }
+    </script>
+</body>
+</html>
